@@ -1,0 +1,25 @@
+{
+  "name": "codex-explorer",
+  "displayName": "Codex Explorer Actions",
+  "description": "Add selected local files and folders to Codex Chat from the Explorer.",
+  "publisher": "hamid-naeemabadi",
+  "author": "Hamid Naeemabadi",
+  "version": "1.0.0",
+  "license": "UNLICENSED",
+  "engines": { "vscode": "^1.85.0" },
+  "main": "./extension.js",
+  "extensionDependencies": ["openai.chatgpt"],
+  "contributes": {
+    "commands": [
+      { "command": "codexExplorer.addToCodexChat", "title": "Add to Codex Chat" }
+    ],
+    "menus": {
+      "explorer/context": [
+        { "command": "codexExplorer.addToCodexChat", "when": "resourceScheme == file", "group": "2_chat@1" }
+      ],
+      "commandPalette": [
+        { "command": "codexExplorer.addToCodexChat", "when": "false" }
+      ]
+    }
+  }
+}
