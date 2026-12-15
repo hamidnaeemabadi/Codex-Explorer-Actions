@@ -2,7 +2,9 @@
 
 ## Generate a commit message
 
-In a trusted local Git workspace, open **Source Control** and click the sparkle icon in the repository toolbar. You can also run **Generate Commit Message with Codex** from the Command Palette. GitHub Copilot can stay disabled.
+In a trusted local Git workspace, open **Source Control** and click the sparkle icon inside the commit message box. If several generators are available, choose **Generate Commit Message with Codex** from the dropdown. You can also run **Generate Commit Message with Codex** from the Command Palette. GitHub Copilot can stay disabled.
+
+The inline button uses VS Code’s proposed `contribSourceControlInputBoxMenu` API. For local builds, open **Preferences: Configure Runtime Arguments**, add `"hamid-naeemabadi.codex-explorer"` to the `"enable-proposed-api"` array in `argv.json`, then fully quit and reopen VS Code.
 
 The command sends the staged Git diff to Codex. If nothing is staged, it uses tracked working tree changes. Stage new files to include them. Review your diff for secrets before generating. For large changes, Codex receives a file summary and a partial diff. Stage smaller groups for more precise drafts.
 

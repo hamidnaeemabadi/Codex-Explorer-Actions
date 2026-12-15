@@ -11,7 +11,7 @@ exports.run = async () => {
   assert.equal(repo.inputBox.value, '');
   const diff = await repo.diff(true);
   assert.match(diff, /^diff --git a\/retry.js b\/retry.js\nnew file mode 100644\nindex [a-f0-9.]+\n--- \/dev\/null\n\+\+\+ b\/retry.js\n@@ -0,0 \+1 @@\n\+const retries = 3;\n$/);
-  await vscode.commands.executeCommand('codexExplorer.generateCommitMessage', { rootUri: root });
+  await vscode.commands.executeCommand('codexExplorer.generateCommitMessage', root, [], new vscode.CancellationTokenSource().token);
   console.log('Generated draft:', repo.inputBox.value);
   assert.match(repo.inputBox.value, /retr/i);
   assert.doesNotMatch(repo.inputBox.value, /unrelated/i);

@@ -28,15 +28,15 @@ module.exports = { activate };
 
 const pending = new Set();
 
-async function generateCommitMessage(sourceControl) {
+async function generateCommitMessage(rootUri, _groups, inputToken) {
   if (!vscode.workspace.isTrusted) return;
   const { window } = vscode;
   try {
     const git = (await vscode.extensions.getExtension('vscode.git')?.activate())?.getAPI(1);
     const repos = git?.repositories.filter(repo => repo.rootUri.scheme === 'file') ?? [];
     let repo;
-    if (sourceControl?.rootUri) {
-      repo = repos.find(item => item.rootUri.fsPath === sourceControl.rootUri.fsPath);
+    if (rootUri) {
+      repo = repos.find(item => item.rootUri.fsPath === rootUri.fsPath);
     } else if (repos.length > 1) {
       const choice = await window.showQuickPick(repos.map(item => ({
         label: item.rootUri.fsPath, repo: item
@@ -62,8 +62,11 @@ async function generateCommitMessage(sourceControl) {
         title: 'Generating commit message with Codex',
         cancellable: true
       }, async (_, token) => {
+        if (inputToken?.isCancellationRequested) return;
         const controller = new AbortController();
-        const listener = token.onCancellationRequested(() => controller.abort());
+        const cancel = () => controller.abort();
+        const listener = token.onCancellationRequested(cancel);
+        const inputListener = inputToken?.onCancellationRequested(cancel);
         try {
           const changes = await readChanges(git.git.path, cwd, controller.signal);
           if (!changes) {
@@ -71,15 +74,16 @@ async function generateCommitMessage(sourceControl) {
             return;
           }
           const draft = await generateMessage(changes, controller.signal);
-          if (token.isCancellationRequested) return;
+          if (controller.signal.aborted) return;
           if (repo.inputBox.value !== original) {
             window.showInformationMessage('Kept your edits to the commit message.');
             return;
           }
           repo.inputBox.value = draft;
         } catch (error) {
-          if (!token.isCancellationRequested) throw error;
+          if (!controller.signal.aborted) throw error;
         } finally {
+          inputListener?.dispose();
           listener.dispose();
         }
       });
