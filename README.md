@@ -1,8 +1,20 @@
 # Codex Explorer Actions
 
+## Generate a commit message
+
+In a trusted local Git workspace, open **Source Control** and click the sparkle icon in the repository toolbar. You can also run **Generate Commit Message with Codex** from the Command Palette. GitHub Copilot can stay disabled.
+
+The command sends the staged Git diff to Codex. If nothing is staged, it uses tracked working tree changes. Stage new files to include them. Review your diff for secrets before generating. For large changes, Codex receives a file summary and a partial diff. Stage smaller groups for more precise drafts.
+
+Codex writes a concise Conventional Commit into the message box for review. It asks before replacing an existing draft and preserves edits made during generation. It never stages or commits files.
+
+Requires VS Code’s built-in Git extension and a recent Codex CLI on PATH. Run `codex login` and restart VS Code after installing the CLI. Generation runs in an ephemeral, read-only session with shell and app tools disabled, using CLI authentication and default model settings.
+
+## Add to Codex Chat
+
 Right-click a local file, folder, or multiple selected items in VS Code Explorer and choose **Add to Codex Chat**. The official OpenAI Codex extension handles the chat and the references. Review them before sending.
 
-Each directory is passed as one path. This extension does not read files, expand directories, or submit prompts. Remote and virtual resources are excluded.
+Each directory is passed as one path. This Explorer action does not read files, expand directories, or submit prompts. Remote and virtual resources are excluded.
 
 This local extension depends on the Codex command `chatgpt.addFileToThread`. Codex updates may change how it handles paths. To remove the menu, uninstall **Codex Explorer Actions**.
 

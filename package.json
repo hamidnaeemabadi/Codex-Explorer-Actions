@@ -1,24 +1,51 @@
 {
   "name": "codex-explorer",
   "displayName": "Codex Explorer Actions",
-  "description": "Add selected local files and folders to Codex Chat from the Explorer.",
+  "description": "Generate Git commit messages with Codex in Source Control and add Explorer selections to Codex Chat.",
   "publisher": "hamid-naeemabadi",
   "author": "Hamid Naeemabadi",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "UNLICENSED",
-  "engines": { "vscode": "^1.85.0" },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
   "main": "./extension.js",
-  "extensionDependencies": ["openai.chatgpt"],
+  "extensionDependencies": [
+    "openai.chatgpt"
+  ],
   "contributes": {
     "commands": [
-      { "command": "codexExplorer.addToCodexChat", "title": "Add to Codex Chat" }
+      {
+        "command": "codexExplorer.addToCodexChat",
+        "title": "Add to Codex Chat"
+      },
+      {
+        "command": "codexExplorer.generateCommitMessage",
+        "title": "Generate Commit Message with Codex",
+        "icon": "$(sparkle)",
+        "enablement": "isWorkspaceTrusted"
+      }
     ],
     "menus": {
       "explorer/context": [
-        { "command": "codexExplorer.addToCodexChat", "when": "resourceScheme == file", "group": "2_chat@1" }
+        {
+          "command": "codexExplorer.addToCodexChat",
+          "when": "resourceScheme == file",
+          "group": "2_chat@1"
+        }
       ],
       "commandPalette": [
-        { "command": "codexExplorer.addToCodexChat", "when": "false" }
+        {
+          "command": "codexExplorer.addToCodexChat",
+          "when": "false"
+        }
+      ],
+      "scm/title": [
+        {
+          "command": "codexExplorer.generateCommitMessage",
+          "when": "scmProvider == git && isWorkspaceTrusted",
+          "group": "navigation@1"
+        }
       ]
     }
   }
