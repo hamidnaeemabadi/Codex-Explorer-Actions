@@ -14,5 +14,7 @@ exports.run = async () => {
   await vscode.commands.executeCommand('codexExplorer.generateCommitMessage', root, [], new vscode.CancellationTokenSource().token);
   console.log('Generated draft:', repo.inputBox.value);
   assert.match(repo.inputBox.value, /retr/i);
+  assert.match(repo.inputBox.value, /^[^\n]+\n\n\S/);
+  assert.doesNotMatch(repo.inputBox.value, /^- /m);
   assert.doesNotMatch(repo.inputBox.value, /unrelated/i);
 };

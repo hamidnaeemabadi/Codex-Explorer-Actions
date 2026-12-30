@@ -4,7 +4,7 @@
   "description": "Generate Git commit messages with Codex in Source Control and add Explorer selections to Codex Chat.",
   "publisher": "hamid-naeemabadi",
   "author": "Hamid Naeemabadi",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "enabledApiProposals": ["contribSourceControlInputBoxMenu"],
   "license": "UNLICENSED",
   "engines": {
